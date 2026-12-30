@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { PressBench } from "@/components/press/press-bench";
 import { Rack } from "@/components/press/rack";
+import { Tutorial } from "@/components/press/tutorial";
 import { PrintLink } from "@/components/site/print-link";
 import { decodePrint, encodePrint } from "@/lib/code";
 import { readForme } from "@/lib/forme";
@@ -21,7 +22,10 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       <div className="mx-auto max-w-[96rem] px-4 pt-2 pb-16 sm:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-x-12 gap-y-3">
           <h1 className="font-poster text-[clamp(1.75rem,2.9vw,3.25rem)] leading-[1.05]">You have five Es. Make a poster.</h1>
-          <p className="max-w-[29rem] text-base leading-snug">The type is on the bed and the press is inked. Move the letters, swap them for your own, then drag the red handle across.</p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <p className="max-w-[19rem] text-base leading-snug">The type is set and the press is inked. Drag the red handle across the bed.</p>
+            <Tutorial />
+          </div>
         </div>
         <PressBench key={asked ? String(set) : "starter"} initial={asked?.forme ?? STARTER} notice={notice} />
       </div>

@@ -121,6 +121,14 @@
   to { transform: translateY(-1.2%) rotate(-0.9deg) scale(1.015); box-shadow: 0 22px 34px rgb(0 0 0 / 0.45); }
 }
 
+@utility tutorial-drop {
+  animation: tutorial-drop 900ms 350ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tutorial-drop {
+  from { transform: translate(26px, 34px); }
+  to { transform: none; }
+}
+
 [data-piece] {
   cursor: grab;
   outline: none;

@@ -8,6 +8,8 @@ Out of Sorts is a fictional studio, built as a portfolio project. Nothing is for
 
 ## What to try
 
+A short tutorial opens on your first visit. **How to print** brings it back.
+
 1. **Drag the red handle** across the bed. The sheet comes up behind the cylinder.
 2. Press **Pull another** a few times without inking. Each sheet comes out drier than the last.
 3. Press **Clear**, type a word under **Set a line** and set it. Try `PIZZA`: the case only has one Z.
@@ -47,7 +49,7 @@ Everything works from the keyboard: Tab to a letter, arrow keys to move it (hold
 | `/print/[code]/plates` | PDF with a composite and one page per ink |
 | `/type` | Every letter and ornament in the case |
 
-Your own recent prints are kept in this browser's local storage. Nothing you make is stored on the server.
+Your own recent prints, and whether you have seen the tutorial, are kept in this browser's local storage. Nothing you make is stored on the server.
 
 ## Run it
 
