@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Colours come off the shop floor: the grey-green enamel of a proof press,
+   steel, maple type, a walnut case and the red knob on the crank. */
+:root {
+  --enamel: #a3b5a8;
+  --enamel-light: #c3d0c5;
+  --enamel-dark: #7f9486;
+  --steel: #3b4541;
+  --ink: #151a17;
+  --soft-ink: #2f3a34;
+  --sheet: #f7f7f4;
+  --maple: #dba763;
+  --maple-dark: #a87532;
+  --walnut: #4a2d1b;
+  --lever: #c8231a;
+  --lever-dark: #a01a13;
+}
+
+@theme inline {
+  --font-sans: var(--font-franklin), "Franklin Gothic Medium", Arial, sans-serif;
+  --font-poster: var(--font-ultra), "Rockwell Extra Bold", serif;
+  --color-enamel: var(--enamel);
+  --color-enamel-light: var(--enamel-light);
+  --color-enamel-dark: var(--enamel-dark);
+  --color-steel: var(--steel);
+  --color-ink: var(--ink);
+  --color-soft-ink: var(--soft-ink);
+  --color-sheet: var(--sheet);
+  --color-maple: var(--maple);
+  --color-maple-dark: var(--maple-dark);
+  --color-walnut: var(--walnut);
+  --color-lever: var(--lever);
+  --color-lever-dark: var(--lever-dark);
+  --color-background: var(--enamel);
+  --color-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--sheet);
+  --color-secondary: var(--enamel-light);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--enamel-light);
+  --color-muted-foreground: var(--soft-ink);
+  --color-border: color-mix(in oklab, var(--ink) 35%, transparent);
+  --color-input: var(--ink);
+  --color-ring: var(--ink);
+  --color-destructive: var(--lever);
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply bg-enamel text-ink;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-base antialiased;
+  }
+  h1, h2 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--maple);
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+}
+
+/* The bed grows with the window but always leaves room for its controls. */
+@utility bed-size {
+  width: min(100%, max(20rem, calc((100svh - 17.5rem) * 0.8 + 6rem)));
+}
+
+@utility steel-bed {
+  background-color: var(--steel);
+  background-image: linear-gradient(105deg, rgb(255 255 255 / 0.09), transparent 40%, rgb(0 0 0 / 0.14));
+}
+
+@utility cylinder {
+  background: linear-gradient(90deg, #1d2321 0%, #76837d 22%, #dfe7e2 38%, #97a49d 55%, #45504b 80%, #161b19 100%);
+}
+
+@utility bed-dock {
+  @media (width < 64rem) and (height >= 40rem) and (orientation: portrait) {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 20;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -1rem -1rem 0;
+      background: var(--enamel);
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 100% -1rem auto;
+      height: 1rem;
+      background: linear-gradient(var(--enamel) 60%, transparent);
+    }
+  }
+}
+
+/* A sheet lifting off the type. */
+@utility lift {
+  animation: lift 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes lift {
+  from { transform: none; box-shadow: 0 0 0 rgb(0 0 0 / 0); }
+  to { transform: translateY(-1.2%) rotate(-0.9deg) scale(1.015); box-shadow: 0 22px 34px rgb(0 0 0 / 0.45); }
+}
+
+[data-piece] {
+  cursor: grab;
+  outline: none;
+}
+[data-piece]:focus-visible .piece-focus {
+  stroke: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition: none !important;
+  }
+}
